@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Tiếng Trung cô Twy - Ôn tập Từ vựng</title>
+    <style>
+        :root { --pink: #FFB7C5; --dark-pink: #FF6F91; --white: #FFF5F7; --green: #77DD77; --red: #FF6961; }
+        body { background-color: var(--white); color: var(--dark-pink); font-family: sans-serif; text-align: center; padding: 20px; font-size: 20px; }
+        .box { border: 3px solid var(--pink); border-radius: 20px; padding: 20px; margin: 15px auto; background: white; max-width: 700px; }
+        .btn { border: 2px solid var(--pink); border-radius: 12px; padding: 8px 16px; margin: 5px; cursor: pointer; background: white; color: var(--dark-pink); font-size: 18px; }
+        .btn:hover, .btn.active { background: var(--pink); color: white; }
+        table { width: 100%; border-collapse: collapse; margin: 15px 0; font-size: 16px; }
+        th, td { border: 2px solid var(--pink); padding: 8px; text-align: left; }
+        .correct { background: var(--green) !important; color: white !important; border-color: var(--green) !important; }
+        .wrong { background: var(--red) !important; color: white !important; border-color: var(--red) !important; }
+        .q-box { border-bottom: 2px solid var(--pink); padding: 15px; margin-bottom: 10px; text-align: left; }
+    </style>
+</head>
+<body>
+
+<h1>Ôn tập Từ vựng 🌸</h1>
+<div id="nav">
+    <button class="btn" onclick="render('tuvung')">Từ vựng</button>
+    <button class="btn" onclick="render('quiz')">Bài thi</button>
+</div>
+<div id="content" class="box">Chọn mục để bắt đầu ôn tập nào!</div>
+
+<script>
+const data = [
+    {h: "zhuōzi", p: "zhuōzi", m: "Bàn"},
+    {h: "zhèr", p: "zhèr", m: "Chỗ này, đây"},
+    {h: "shàng", p: "shàng", m: "Trên"},
+    {h: "méiyǒu / méi", p: "méiyǒu / méi", m: "Không có"},
+    {h: "diànnǎo", p: "diànnǎo", m: "Máy tính"},
+    {h: "néng", p: "néng", m: "Có thể"},
+    {h: "hé", p: "hé", m: "Và, với"},
+    {h: "zuò", p: "zuò", m: "Ngồi"},
+    {h: "běn", p: "běn", m: "Quyển, cuốn (lượng từ cho sách vở)"},
+    {h: "lǐ", p: "lǐ", m: "Bên trong"},
+    {h: "xiǎo", p: "xiǎo", m: "Nhỏ, bé"},
+    {h: "māo", p: "māo", m: "Mèo"},
+    {h: "zài", p: "zài", m: "Ở"},
+    {h: "nàr", p: "nàr", m: "Chỗ đó, kia"},
+    {h: "gǒu", p: "gǒu", m: "Chó"},
+    {h: "yǐzi", p: "yǐzi", m: "Ghế dựa, ghế"},
+    {h: "nǎr", p: "nǎr", m: "Đâu, ở đâu"},
+    {h: "gōngzuò", p: "gōngzuò", m: "Làm việc, công việc"},
+    {h: "érzi", p: "érzi", m: "Con trai"},
+    {h: "yīyuàn", p: "yīyuàn", m: "Bệnh viện"},
+    {h: "yīshēng", p: "yīshēng", m: "Bác sĩ"},
+    {h: "bàba", p: "bàba", m: "Bố, cha"},
+    {h: "jiābān", p: "jiābān", m: "Tăng ca, làm thêm giờ"},
+    {h: "shàngbān", p: "shàngbān", m: "Đi làm, vào ca"},
+    {h: "xiàbān", p: "xiàbān", m: "Tan làm, hết giờ làm"},
+    {h: "lù", p: "lù", m: "Đường, con đường"},
+    {h: "shàngmiàn", p: "shàngmiàn", m: "Phía trên"},
+    {h: "xiàmiàn", p: "xiàmiàn", m: "Phía dưới"},
+    {h: "zuǒbiān", p: "zuǒbiān", m: "Bên trái"},
+    {h: "yòubiān", p: "yòubiān", m: "Bên phải"},
+    {h: "lǐmiàn", p: "lǐmiàn", m: "Bên trong"},
+    {h: "wàimiàn", p: "wàimiàn", m: "Bên ngoài"},
+    {h: "qiánmiàn", p: "qiánmiàn", m: "Phía trước"},
+    {h: "hòumiàn", p: "hòumiàn", m: "Phía sau"},
+    {h: "zhōngjiān", p: "zhōngjiān", m: "Ở giữa"},
+    {h: "pángbiān", p: "pángbiān", m: "Bên cạnh"}
+];
+
+function render(type) {
+    const c = document.getElementById('content');
+    if(type == 'tuvung') {
+        c.innerHTML = "<table><tr><th>Pinyin</th><th>Pinyin</th><th>Nghĩa</th></tr>" + data.map(x => `<tr><td>${x.h}</td><td>${x.p}</td><td>${x.m}</td></tr>`).join('') + "</table>";
+    } else if(type == 'quiz') {
+        c.innerHTML = data.map((w,i) => {
+            let opts = [w.h]; let pool = data.filter(x=>x.h!=w.h);
+            while(opts.length < 4) { let r = pool[Math.floor(Math.random()*pool.length)].h; if(!opts.includes(r)) opts.push(r); }
+            return `<div class="q-box" data-a="${w.h}"><p>Câu ${i+1}: <b>${w.m}</b>?</p>` + opts.sort(()=>Math.random()-0.5).map(o=>`<button class="btn q-btn" onclick="sel(this)">${o}</button>`).join('') + `<div class="res" style="display:none; margin-top:5px; font-weight:bold; color:var(--dark-pink);">Đáp án: ${w.h}</div></div>`;
+        }).join('') + `<br><button class="btn" onclick="submit()">NỘP BÀI</button><h2 id="score"></h2>`;
+    }
+}
+
+function sel(el) { 
+    el.parentElement.querySelectorAll('.btn').forEach(b=>b.style.borderColor='var(--pink)'); 
+    el.style.borderColor='var(--dark-pink)'; 
+    el.dataset.v = el.innerText; 
+}
+
+function submit() {
+    let s = 0; 
+    document.querySelectorAll('.q-box').forEach(b => {
+        let u = [...b.querySelectorAll('.q-btn')].find(x => x.style.borderColor == 'var(--dark-pink)');
+        let c = b.dataset.a; 
+        b.querySelector('.res').style.display = 'block';
+        if(u) { 
+            if(u.dataset.v == c) { u.classList.add('correct'); s++; } 
+            else { u.classList.add('wrong'); [...b.querySelectorAll('.q-btn')].find(x=>x.innerText==c).classList.add('correct'); } 
+        }
+        else [...b.querySelectorAll('.q-btn')].find(x=>x.innerText==c).classList.add('correct');
+    }); 
+    document.getElementById('score').innerText = "Điểm: " + ((s/data.length)*10).toFixed(1) + "/10";
+}
+</script>
+</body>
+</html>
